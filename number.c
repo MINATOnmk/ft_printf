@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 15:07:46 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/20 19:36:00 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/23 16:00:13 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	ft_put_unsiged_nbr(unsigned int n)
 	cont = 0;
 	if (n > 9)
 	{
-		cont = cont + ft_putnbr(n / 10);
+		cont = cont + ft_put_unsiged_nbr(n / 10);
 		cont = cont + ft_putchar(n % 10 + 48);
 	}
 	else

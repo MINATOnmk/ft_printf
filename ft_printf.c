@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   printf.c                                           :+:      :+:    :+:   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 17:29:06 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/20 19:41:56 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/23 09:23:03 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,11 @@ int	check_format(char c, va_list ap)
 	else if (c == 's')
 		return (ft_putstr(va_arg(ap, char *)));
 	else if (c == 'p')
-		return (putaddr(va_arg(ap, void *)));
+		return (ft_putstr("0x") + ft_put_hex(va_arg(ap, unsigned long), LOWER));
 	else if (c == 'x')
-		return (ft_put_hex(va_arg(ap, unsigned long), "0123456789abcdef"));
+		return (ft_put_hex(va_arg(ap, unsigned int), LOWER));
 	else if (c == 'X')
-		return (ft_put_hex(va_arg(ap, unsigned long), "0123456789ABCDEF"));
+		return (ft_put_hex(va_arg(ap, unsigned int), UPEER));
 	else
 		return (ft_putchar(c));
 }
@@ -41,7 +41,7 @@ int	ft_printf(const char	*format, ...)
 	va_start(ap, format);
 	i = 0;
 	c = 0;
-	if (write(1, 0, 0) == -1)
+	if (write(1, "0x01", 0) == -1)
 		return (-1);
 	while (format[i])
 	{

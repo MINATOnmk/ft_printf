@@ -6,7 +6,7 @@
 #    By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/20 16:29:37 by mboulagh          #+#    #+#              #
-#    Updated: 2024/11/20 18:09:14 by mboulagh         ###   ########.fr        #
+#    Updated: 2024/11/23 16:16:39 by mboulagh         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ CFLAGS = -Wall -Wextra -Werror
 
 AR = ar rc
 
-SRC = char.c hex_addr.c number.c printf.c\
+SRC = char.c hex_addr.c number.c ft_printf.c\
 
 OBJ =$(SRC:.c=.o)
 
@@ -26,14 +26,14 @@ all : $(NAME)
 
 $(NAME) : $(OBJ)
 
-%.o : %.c
+%.o : %.c ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 	$(AR) $(NAME) $@
 
 fclean : clean
-	rm -rf $(NAME)
+	rm -f $(NAME)
 
 clean :
-	rm -rf $(OBJ)
+	rm -f $(OBJ)
 
-re : clean all
+re : fclean all
